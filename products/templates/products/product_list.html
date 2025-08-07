@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Listing</title>
+    <style>
+        input, select { margin-right: 10px; }
+        .product { border-bottom: 1px solid #ddd; margin-bottom: 10px; padding-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Products ({{ total_results }} found)</h1>
+    <form method="get">
+        {{ form.query }}
+        {{ form.min_price }}
+        {{ form.max_price }}
+        {{ form.is_available }}
+        <button type="submit">Search</button>
+    </form>
+
+    <div>
+        {% for product in page_obj %}
+            <div class="product">
+                <strong>{{ product.name }}</strong><br>
+                Brand: {{ product.brand }}<br>
+                Price: ₹{{ product.price }}<br>
+                Available: {{ product.is_available }}
+            </div>
+        {% empty %}
+            <p>No products found.</p>
+        {% endfor %}
+    </div>
+
+    <div>
+        {% if page_obj.has_previous %}
+            <a href="?{% if form.data %}{{ form.data.urlencode }}&{% endif %}page={{ page_obj.previous_page_number }}">Previous</a>
+        {% endif %}
+        <span>Page {{ page_obj.number }}</span>
+        {% if page_obj.has_next %}
+            <a href="?{% if form.data %}{{ form.data.urlencode }}&{% endif %}page={{ page_obj.next_page_number }}">Next</a>
+        {% endif %}
+    </div>
+</body>
+</html>
